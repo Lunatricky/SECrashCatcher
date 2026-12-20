@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<PluginData xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="GitHubPlugin">
+    <Id>3B7F1C2E-5D4A-4E8B-9A16-C2E8F0B4D7A1</Id>
+    <RepoId>Lunatricky/SECrashCatcher</RepoId>
+    <FriendlyName>SE Crash Catcher</FriendlyName>
+    <Author>Daniel Nunes</Author>
+    <Tooltip>Writes crash reports (managed + native/GPU) with Harmony patch owners and minidumps</Tooltip>
+    <Description>Writes CrashReport_*.txt and NativeCrash_*.txt/.dmp to %APPDATA%\SpaceEngineers\CrashReports on crash.</Description>
+    <SourceDirectories>
+        <Directory>Source</Directory>
+    </SourceDirectories>
+    <Commit>local</Commit>
+</PluginData>

@@ -1,0 +1,5 @@
+# SECrashCatcher
+
+Lightweight Pulsar plugin for Space Engineers that records why the game crashed. Add this folder in Pulsar as a local plugin (`SECrashCatcher.xml`, compiled from `Source/`) and enable it. On a managed crash (`AppDomain.UnhandledException`, `TaskScheduler.UnobservedTaskException` or SE's own `MyInitializer.OnCrash`) it writes `CrashReport_<timestamp>.txt` with the exception, every Harmony patch owner (prefix/postfix/transpiler/finalizer) on the methods and types in the stack, loaded plugin assemblies and the last 25 first-chance exceptions. On a native/GPU-driver crash (e.g. `0xC0000005` in `amdxx64.dll`) a top-level SEH filter writes `NativeCrash_<timestamp>.txt` (code, faulting module + offset) and a `.dmp` minidump, then chains to the previous filter. Everything goes to `%APPDATA%\SpaceEngineers\CrashReports\`, created on the first crash and pruned to the newest 15 files.
+
+Build: `dotnet build SECrashCatcher.sln -c Release` (output `bin\Release\net48\SECrashCatcher.dll`). Smoke test: `Tests\SmokeTest\bin\Release\net48\SmokeTest.exe`.
